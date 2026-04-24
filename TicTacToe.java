@@ -15,6 +15,8 @@ public class TicTacToe {
         displayTossResult();
         int slot = getUserSlot();
         System.out.println("Slot entered: " + slot);
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
     // UC1 - Display Empty Board
@@ -70,5 +72,14 @@ public class TicTacToe {
         System.out.print("Enter slot number (1-9): ");
         int slot = scanner.nextInt();
         return slot;
+    }
+
+    // UC4 - Convert Slot to Row and Column
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
